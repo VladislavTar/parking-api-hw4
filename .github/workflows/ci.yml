@@ -1,0 +1,32 @@
+name: Lint
+
+on: [push]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Забрать код
+        uses: actions/checkout@v7
+
+      - name: Установить Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - name: Установить зависимости
+        run: |
+          pip install -r requirements.txt
+          pip install flake8 isort black mypy
+
+      - name: isort
+        run: isort --check-only .
+
+      - name: black
+        run: black --check .
+
+      - name: flake8
+        run: flake8 .
+
+      - name: mypy
+        run: mypy parking/
