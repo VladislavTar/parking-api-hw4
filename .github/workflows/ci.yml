@@ -1,4 +1,4 @@
-name: Lint
+name: CI
 
 on: [push]
 
@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: '3.14'
 
-      - name: Установить зависимости
+      - name: Установить инструменты
         run: |
           pip install -r requirements.txt
           pip install flake8 isort black mypy
@@ -30,3 +30,22 @@ jobs:
 
       - name: mypy
         run: mypy parking/
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Забрать код
+        uses: actions/checkout@v7
+
+      - name: Установить Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - name: Установить зависимости
+        run: |
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Запустить тесты
+        run: pytest -v
