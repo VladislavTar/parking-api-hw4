@@ -4,7 +4,7 @@ from flask_sqlalchemy import SQLAlchemy
 db = SQLAlchemy()
 
 
-class Client(db.Model):
+class Client(db.Model):  # type: ignore[name-defined]
     __tablename__ = "client"
 
     id = db.Column(db.Integer, primary_key=True)
@@ -21,10 +21,12 @@ class Client(db.Model):
     )
 
     def __repr__(self):
-        return f"<Client {self.id}: {self.name} {self.surname}, car {self.car_number}>"
+        return (
+            f"<Client {self.id}: {self.name} {self.surname}, " f"car {self.car_number}>"
+        )
 
 
-class Parking(db.Model):
+class Parking(db.Model):  # type: ignore[name-defined]
     __tablename__ = "parking"
 
     id = db.Column(db.Integer, primary_key=True)
@@ -40,10 +42,13 @@ class Parking(db.Model):
     )
 
     def __repr__(self):
-        return f"<Parking {self.id}: {self.address}, free {self.count_available_places}/{self.count_places}>"
+        return (
+            f"<Parking {self.id}: {self.address}, "
+            f"free {self.count_available_places}/{self.count_places}>"
+        )
 
 
-class ClientParking(db.Model):
+class ClientParking(db.Model):  # type: ignore[name-defined]
     """Лог визитов на парковку: одна запись - один визит."""
 
     __tablename__ = "client_parking"
@@ -57,7 +62,8 @@ class ClientParking(db.Model):
     client = db.relationship("Client", back_populates="parking_logs")
     parking = db.relationship("Parking", back_populates="parking_logs")
 
-    # Тройной ключ: один клиент на одной парковке не может дважды заехать в одно и то же время
+    # Тройной ключ: один клиент на одной парковке
+    # не может дважды заехать в одно и то же время
     __table_args__ = (
         db.UniqueConstraint(
             "client_id",
