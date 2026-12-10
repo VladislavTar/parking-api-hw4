@@ -1,9 +1,9 @@
 import factory
+
 from factories import ParkingFactory
 from parking.models import Parking
 
 # import pytest
-
 
 
 def test_create_parking_with_factory(client, db):
